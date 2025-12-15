@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="shortcut icon" href="./Logo.png" type="image/x-icon" />
+    <title>AGRI - AI SUPPORT</title>
+</head>
+
+<body>
+    <main>
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="./Farmer.mp4" type="video/mp4" />
+        </video>
+        <div class="landing">
+            <div class="left-header">
+                <img src="./Logo.png" alt="FarmerAI Logo" class="header-logo" onclick="window.location= '/home'" />
+                <div class="welcome">
+                    <h1 id="heading"></h1>
+                    <p id="message"></p>
+                </div>
+            </div>
+            <!-- <div><button onclick="window.location.href='/history'"
+                    style="padding:10px 18px; border-radius:8px; background:#25d366; color:#fff; border:none; font-weight:bold; cursor:pointer;">
+                    📜 View My Query History
+                </button>
+            </div> -->
+
+            <div class="btnPr">
+                <button onclick="logout()">Logout</button>
+
+                <div class="avatar-wrap">
+                    <img id="bitmoji" src="" alt="Img" onclick="toggleProfile()" />
+                    <div class="profile-popup" id="profilePopup">
+                        <p id="userEmail"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="cards">
+            <div class="content-inner">
+                <h1>AI-Powered Farmer Advisory Platform</h1>
+
+                <p>
+                    This platform is built to assist farmers in solving real-world
+                    agricultural challenges through fast, reliable, and easy-to-understand
+                    guidance.
+                </p>
+
+                <p>
+                    Farming decisions often involve uncertainty — from crop diseases and
+                    pest attacks to soil health, irrigation planning, and yield management.
+                    Access to timely expert advice is not always available when it is most
+                    needed.
+                </p>
+
+                <p>
+                    Our system uses Artificial Intelligence (AI) to carefully analyze the
+                    problem described by the farmer and generate advisory insights based on
+                    agricultural knowledge, best practices, and contextual understanding.
+                </p>
+
+                <p>
+                    By using this platform, farmers can make more informed decisions,
+                    identify potential risks at an early stage, reduce crop losses, and
+                    improve overall productivity — all from a single, easy-to-use interface.
+                </p>
+
+                <p class="trust">
+                    ⚠️ Disclaimer: The information provided is advisory in nature. For
+                    critical or large-scale decisions, farmers are encouraged to consult
+                    certified agricultural professionals or local experts.
+                </p>
+            </div>
+
+            <div class="right">
+                <section class="weather-card">
+                    <h1>Current Weather Update</h1>
+                    <div class="weather-top">
+                        <div class="data">
+                            <h3 id="city">Loading...</h3>
+                            <p id="day"></p>
+                            <p id="condition"></p>
+                            <p id="humidity"></p>
+                        </div>
+
+                        <div class="temp">
+                            <span id="temperature"></span>°C
+                        </div>
+                    </div>
+
+                    <div class="nextSeven">
+                        <div class="weather-days" id="forecast"></div>
+                    </div>
+                </section>
+                <div class="insight-strip">
+                    <div class="insight-card">
+                        <span>🌦️</span>
+                        <p>Real-time weather awareness for smarter farming decisions</p>
+                    </div>
+
+                    <div class="insight-card">
+                        <span>🤖</span>
+                        <p>AI-powered analysis tailored to your crop and soil conditions</p>
+                    </div>
+
+                    <div class="insight-card">
+                        <span>🌱</span>
+                        <p>Early problem detection to reduce crop loss and improve yield</p>
+                    </div>
+
+                    <div class="insight-card">
+                        <span>📊</span>
+                        <p>Actionable guidance based on agricultural best practices</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="about-me">
+            <h3>
+                Discover what our platform offers, how it works, and the
+                value it can bring to you.
+            </h3>
+            <button class="learn" onclick="goToAbout()">
+                Learn more...
+            </button>
+        </div>
+
+        <section class="exclusive">
+            <div class="left-side">
+                <div class="left-top">
+                    <h2>
+                        Smart Farming Help — Simple, Fast & Made for You
+                    </h2>
+                    <h4>
+                        To get the right guidance, just fill out the form
+                        with your farming problem — whether it’s about crop
+                        health, pests, soil issues, fertilizer doubts,
+                        irrigation, or anything else you’re facing.
+                    </h4>
+                    <h4>
+                        Once you submit your query, our system analyzes your
+                        issue and gives you clear, practical, and
+                        easy-to-follow advice based on reliable agricultural
+                        knowledge.
+                    </h4>
+                    <h4>
+                        If you feel the answer isn’t enough or you want more
+                        clarification, you can continue your conversation
+                        directly with our AI chat, which will guide you
+                        further step-by-step until your issue is fully
+                        understood and resolved.
+                    </h4>
+                    <h3>
+                        Start by telling us your problem — we’ll handle the
+                        rest.
+                    </h3>
+                </div>
+                <div class="left-bottom">
+                    <button class="query-page" onclick="goToQuery()">
+                        Start Your Query
+                    </button>
+                </div>
+            </div>
+            <div class="right-side">
+                <div class="right-top">
+                    <h2>See your recent queries here</h2>
+                    <h4>
+                        This section displays your most recent 2–3
+                        questions, giving you a quick snapshot of what
+                        you’ve asked previously. It helps you stay organized
+                        and ensures you don’t repeat the same query when
+                        you’re looking for updates or clarification.
+                    </h4>
+                    <h4>
+                        You can easily revisit any of your recent issues and
+                        continue from where you left off, instead of
+                        starting over each time. Whether you want to refine
+                        your question, check previous advice, or ask for
+                        further improvements, your recent history keeps
+                        everything within reach.
+                    </h4>
+                    <h4>
+                        This feature also helps the system understand your
+                        ongoing needs better, so future responses become
+                        more accurate, consistent, and tailored to your
+                        situation.
+                    </h4>
+                    <h3>
+                        Your recent questions at a glance — clear, quick,
+                        and easy to follow.
+                    </h3>
+                </div>
+                <div class="right-bottom">
+                    <button class="history-page" onclick="goToHistory()">
+                        Previous Queries
+                    </button>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-container">
+                <!-- Logo + About -->
+                <div class="footer-section footer-brand">
+                    <img src="./Logo.png" alt="FarmerAI Logo" class="footer-logo" onclick="window.location= '/home'" />
+                    <p>
+                        FarmerAI is an AI-powered platform designed to help
+                        farmers receive fast, accurate, and reliable
+                        guidance for crop issues, soil health, pests,
+                        fertilizers, irrigation, and more.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/home">Home</a></li>
+                        <li><a href="/query-form">Ask a Query</a></li>
+                        <li><a href="/history">Recent Queries</a></li>
+                        <li><a href="/home">Weather Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/help">Help Center</a></li>
+                        <li><a href="/faq">FAQs</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/feedback">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/terms">Terms & Conditions</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 FarmerAI Support System. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+    <div id="pageTransition" class="page-transition" aria-hidden="true"></div>
+
+    <script>
+        /* ---------- LOGIN MESSAGE LOGIC (UNCHANGED) ---------- */
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get("type");
+
+        const heading = document.getElementById("heading");
+        const message = document.getElementById("message");
+
+        switch (type) {
+            case "new":
+                heading.innerText = "Welcome!";
+                message.innerText =
+                    "Your account has been created successfully.";
+                break;
+            case "old":
+                heading.innerText = "Welcome Back!";
+                message.innerText = "You have logged in successfully.";
+                break;
+            default:
+                heading.innerText = "Welcome";
+                message.innerText = "Please login.";
+        }
+
+        /* ---------- BITMOJI PRELOAD + ANIMATION ---------- */
+
+        const bitmojis = [
+            "https://i.pinimg.com/1200x/cb/74/30/cb74303db372eaa8b54973edb526087b.jpg",
+            "https://i.pinimg.com/736x/4c/61/e0/4c61e09c400dbab4baf1dc8182224453.jpg",
+            "https://i.pinimg.com/1200x/45/47/5e/45475e061bcc9d13f0d0ba50a1829012.jpg",
+        ];
+
+        const randomIndex = Math.floor(Math.random() * bitmojis.length);
+        const selectedImage = bitmojis[randomIndex];
+        const bitmojiImg = document.getElementById("bitmoji");
+
+        // Preload image
+        const img = new Image();
+        img.src = selectedImage;
+
+        img.onload = () => {
+            bitmojiImg.src = selectedImage;
+            bitmojiImg.classList.add("loaded"); // triggers animation
+        };
+        function goToAbout() {
+            window.location.href = "/about";
+        }
+
+        function logout() {
+            // 1) optional: keep your main fade-out for a nice lift
+            const main = document.querySelector("main");
+            if (main) main.classList.add("fade-out");
+
+            // 2) fade in the full-screen overlay to avoid white flash
+            const overlay = document.getElementById("pageTransition");
+            overlay.classList.add("show");
+
+            // 3) wait for the overlay to finish fading in, then navigate
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 500);
+        }
+
+        function goToQuery() {
+            window.location.href = "/query-form";
+        }
+
+        function goToHistory() {
+            window.location.href = "/history";
+        }
+
+        async function loadUserEmail() {
+            try {
+                const res = await fetch("/api/me");
+                const data = await res.json();
+
+                if (data.email) {
+                    emailBox.innerText = data.email;
+                }
+            } catch (e) {
+                console.error("Failed to load email");
+            }
+        }
+
+
+        loadUserEmail();
+
+        const popup = document.getElementById("profilePopup");
+        const emailBox = document.getElementById("userEmail");
+
+        function toggleProfile() {
+            popup.classList.toggle("show");
+        }
+
+
+    </script>
+    <script src="home.js"></script>
+</body>
+
+</html>

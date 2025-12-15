@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>History</title>
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+
+    <main class="history-wrapper">
+        <h2>Your Query History</h2>
+        <div id="history-container">Loading...</div>
+    </main>
+
+    <script>
+        async function loadHistory() {
+            const res = await fetch("/api/history", { credentials: "include" });
+            if (res.status === 401) return location.href = "/login";
+
+            const data = await res.json();
+            const box = document.getElementById("history-container");
+
+            if (!data.length) {
+                box.innerHTML = "<p>No queries found.</p>";
+                return;
+            }
+
+            box.innerHTML = "";
+            data.forEach(q => {
+                box.innerHTML += `
+      <div class="card">
+        <h3>${q.crop}</h3>
+        <p>${q.issueType}</p>
+        <p>${q.description}</p>
+        <a href="/chat/${q._id}">Continue</a>
+      </div>
+    `;
+            });
+        }
+
+        loadHistory();
+    </script>
+
+</body>
+
+</html>

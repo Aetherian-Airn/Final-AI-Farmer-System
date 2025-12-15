@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thank You – FarmerAI</title>
+
+  <style>
+    :root {
+      --ai-green: #34ff8a;
+      --bg-dark: #0e100f;
+      --glass: rgba(255,255,255,0.08);
+      --border-glow: rgba(52,255,138,0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, Arial;
+    }
+
+    body {
+      height: 100vh;
+      background: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5f5f5;
+    }
+
+    .thank-wrapper {
+      position: relative;
+      padding: 3rem 3.5rem;
+      border-radius: 1.2rem;
+      background: var(--glass);
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .thank-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(
+        135deg,
+        transparent,
+        var(--ai-green),
+        transparent
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--ai-green);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .redirect {
+      margin-top: 1.4rem;
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="thank-wrapper">
+    <span class="emoji">🌾</span>
+    <h1>Thank You for Your Feedback</h1>
+    <p>
+      Your response helps Raghu improve and provide better guidance to farmers
+      every day.
+    </p>
+    <p class="redirect">
+      Redirecting you to the home page…
+    </p>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      window.location.href = "/home";
+    }, 3000);
+  </script>
+
+</body>
+</html>

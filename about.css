@@ -1,0 +1,124 @@
+@charset "UTF-8";
+/* ------------------------------
+   GLOBAL RESET & ROOT COLORS
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background: #0e0e0e;
+  color: #f3f3f3;
+}
+
+main {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+main.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* ------------------------------
+   PAGE WRAPPER
+--------------------------------*/
+.about-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* ------------------------------
+   HEADER SECTION
+--------------------------------*/
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+header h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #34ff8a;
+  text-shadow: 0 0 18px rgba(52, 255, 138, 0.6);
+}
+header .subtitle {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+/* ------------------------------
+   SECTION STYLING
+--------------------------------*/
+section {
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  padding: 2rem 2.3rem;
+  margin: 2rem 0;
+  border-radius: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  /* Glow border on hover */
+}
+section:hover {
+  border-color: #34ff8a;
+  box-shadow: 0 0 25px rgba(52, 255, 138, 0.3);
+}
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #34ff8a;
+  text-shadow: 0 0 10px rgba(52, 255, 138, 0.6);
+}
+section p {
+  line-height: 1.7;
+  font-size: 1rem;
+  color: #e7e7e7;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+section ul {
+  margin-left: 1.5rem;
+}
+section ul li {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+  list-style: "✔  ";
+  color: #34ff8a;
+}
+
+/* ------------------------------
+   DISCLAIMER SPECIAL BLOCK
+--------------------------------*/
+.disclaimer {
+  border-left: 4px solid #34ff8a;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ------------------------------
+   FOOTER
+--------------------------------*/
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+footer p {
+  opacity: 0.7;
+  font-size: 0.95rem;
+}/*# sourceMappingURL=about.css.map */

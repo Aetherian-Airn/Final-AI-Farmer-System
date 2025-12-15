@@ -1,0 +1,106 @@
+:root {
+    --bg-dark: #0e100f;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --ai-green: #34ff8a;
+    --text-light: #f5f5f5;
+    --text-muted: #cccccc;
+    --border-soft: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI";
+}
+
+.history-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    color: var(--ai-green);
+    margin-bottom: 0.4rem;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-bottom: 2.5rem;
+}
+
+.history-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.history-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 1rem;
+    padding: 1.6rem;
+    backdrop-filter: blur(8px);
+    transition: 0.35s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    border-color: var(--ai-green);
+}
+
+.history-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+}
+
+.history-card p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 0.4rem;
+}
+
+.history-card .desc {
+    margin-top: 0.6rem;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.history-card .rating {
+    margin-top: 0.6rem;
+}
+
+.resume-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--ai-green);
+    color: var(--ai-green);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.resume-btn:hover {
+    background: var(--ai-green);
+    color: #111;
+    box-shadow: 0 0 18px rgba(52, 255, 138, 0.5);
+}
+
+.empty {
+    text-align: center;
+    opacity: 0.7;
+    font-size: 1rem;
+}

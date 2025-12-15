@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Raghu – Your Farming Assistant</title>
+
+  <!-- CSS ONLY -->
+  <link rel="stylesheet" href="/chat.css">
+</head>
+
+<body>
+  <div class="heading">
+    <div class="rag">
+      <img src="https://www.shutterstock.com/image-photo/rahim-yar-khan-punjab-pakistan-260nw-2260348317.jpg">
+    </div>
+    <h1>Raghu – Your Farming Assistant 🌾</h1>
+  </div>
+
+  <div id="answer-container">
+    <div id="loading">
+      🤖 Raghu is thinking how to help you…<br>
+      कृपया प्रतीक्षा करें / Please wait…
+    </div>
+
+    <div id="answer"></div>
+
+    <div id="chat-toggle" style="display:none;">
+      <button onclick="openChat()">Need more help? Chat with Raghu 😊</button>
+    </div>
+
+    <div id="chat-box">
+      <div id="chat-messages"></div>
+      <div class="clearfix"></div>
+
+      <div id="chat-input-row">
+        <input id="chat-input" type="text" placeholder="Type your message..." />
+        <button id="chat-send">Send</button>
+      </div>
+
+      <div id="rating-section">
+        <p><b>Raghu:</b> Did this help you? Please rate 😊</p>
+        <button class="rating-btn" onclick="sendRating('poor')">Poor 😢</button>
+        <button class="rating-btn" onclick="sendRating('bad')">Bad 🙁</button>
+        <button class="rating-btn" onclick="sendRating('ok')">OK 😐</button>
+        <button class="rating-btn" onclick="sendRating('good')">Good 🙂</button>
+        <button class="rating-btn" onclick="sendRating('excellent')">Excellent 🤩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS INLINE (INTENTIONALLY) -->
+  <script>
+    const queryId = window.location.pathname.split("/").pop();
+    const chatHistory = [];
+
+    function formatAnswer(text) {
+      let t = text.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      t = t.replace(/^[ \t]*\* /gm, "• ");
+      t = t.replace(/\n/g, "<br>");
+      return t;
+    }
+
+    async function getAnswer() {
+      const loading = document.getElementById("loading");
+      const answerDiv = document.getElementById("answer");
+
+      try {
+        const res = await fetch("/api/answer/" + queryId, { method: "POST" });
+        const data = await res.json();
+
+        loading.style.display = "none";
+        answerDiv.innerHTML =
+          formatAnswer(data.answer) +
+          "<br><br><i>Raghu: Ask more below if needed 😊</i>";
+
+        document.getElementById("chat-toggle").style.display = "block";
+      } catch {
+        loading.style.display = "none";
+        answerDiv.textContent = "Error getting response.";
+      }
+    }
+
+    function addChatMessage(role, text) {
+      const box = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+
+      div.className = "msg " + role;
+      div.innerHTML = formatAnswer(text);
+
+      box.appendChild(div);
+      box.appendChild(document.createElement("div")).className = "clearfix";
+
+      box.scrollTop = box.scrollHeight;
+      chatHistory.push({ role, text });
+    }
+
+    function openChat() {
+      document.getElementById("chat-box").style.display = "block";
+      document.getElementById("rating-section").style.display = "block";
+
+      if (chatHistory.length === 0) {
+        addChatMessage("bot", "Namaste! 🙏 I am Raghu. Ask me more 🌾");
+      }
+    }
+
+    async function sendChat() {
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      addChatMessage("user", text);
+      input.value = "";
+
+      const res = await fetch("/api/followup/" + queryId, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history: chatHistory })
+      });
+
+      const data = await res.json();
+      addChatMessage("bot", data.reply);
+    }
+
+    async function sendRating(rating) {
+      await fetch("/api/rating/" + queryId, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating })
+      });
+      alert("Thanks for rating Raghu! 🌟");
+      window.location.href = "/thank-you.html";
+    }
+
+    document.getElementById("chat-send").onclick = sendChat;
+    document.getElementById("chat-input").addEventListener("keypress", e => {
+      if (e.key === "Enter") sendChat();
+    });
+
+    window.onload = getAnswer;
+  </script>
+</body>
+
+</html>

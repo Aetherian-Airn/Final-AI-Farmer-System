@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css" />
+        <title>Farmer Advisory System</title>
+    </head>
+    <body>
+        <main class="landing-page">
+            <div class="landing-card">
+                <h1>Welcome To AI-Based Farmer Query & Support System</h1>
+                <button onclick="goToLogin()">Login / Sign Up</button>
+            </div>
+        </main>
+
+        <script>
+            function goToLogin() {
+                const main = document.querySelector("main");
+                main.classList.add("fade-out");
+
+                setTimeout(() => {
+                    window.location.href = "/login";
+                }, 500); // match animation time
+            }
+        </script>
+    </body>
+</html>

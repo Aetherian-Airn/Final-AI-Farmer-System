@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="login.css" />
+        <title>Login/SignUp</title>
+    </head>
+    <body>
+        <main>
+            <div class="auth-card">
+                <h1>Welcome to Project Farming...</h1>
+                <div class="form-div">
+                    <p id="login-error" style="color:red; text-align:center; display:none;">
+  Incorrect password. Please try again.
+</p>
+                    <form action="/home" method="POST">
+                        <label for="email">Email: </label>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your Email here..."
+                            required
+                        /><br /><br />
+
+                        <label for="password">Password: </label>
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Enter your password here..."
+                            required
+                        /><br /><br />
+
+                        <button type="submit">Login / Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+        <script>
+            document
+                .querySelector("form")
+                .addEventListener("submit", function (e) {
+                    e.preventDefault(); // stop immediate navigation
+
+                    const main = document.querySelector("main");
+                    main.classList.add("fade-out");
+
+                    setTimeout(() => {
+                        e.target.submit(); // now navigate
+                    }, 500); // match your CSS transition time
+                });
+
+                  const params = new URLSearchParams(window.location.search);
+  const error = params.get("error");
+
+  if (error === "wrong-password") {
+    document.getElementById("login-error").style.display = "block";
+  }
+        </script>
+    </body>
+</html>
